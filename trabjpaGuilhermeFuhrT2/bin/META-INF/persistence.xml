@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- Configuração principal e versão do JPA utilizada -->
+<persistence version="2.2"
+    xmlns="http://xmlns.jcp.org/xml/ns/persistence"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/persistence
+    http://xmlns.jcp.org/xml/ns/persistence/persistence_2_2.xsd">
+
+    <persistence-unit name="trabjpafinal" transaction-type="RESOURCE_LOCAL">
+
+        <provider>org.eclipse.persistence.jpa.PersistenceProvider</provider>
+
+    <class>entidades.Evento</class>
+	<class>entidades.Palestra</class>
+	<class>entidades.Oficina</class>
+	<class>entidades.Cronograma</class>
+	<class>entidades.Atividade</class>
+	<class>entidades.Inscricao</class>
+	<class>entidades.Participante</class>
+	<class>entidades.Palestrante</class>
+	<class>util.LocalDateConverter</class>
+	<class>util.LocalDateTimeConverter</class>
+
+      <exclude-unlisted-classes>true</exclude-unlisted-classes>
+      
+        <properties>
+            <property name="javax.persistence.jdbc.url" value="jdbc:oracle:thin:@localhost:1521:xe"/>
+            <property name="javax.persistence.jdbc.user" value="trabjpafinal"/>
+            <property name="javax.persistence.jdbc.password" value="12345"/>
+            <property name="javax.persistence.jdbc.driver" value="oracle.jdbc.OracleDriver"/>
+
+            <property name="eclipselink.target-database" value="Oracle"/>
+            <property name="eclipselink.logging.level" value="SEVERE"/>
+
+            <property name="javax.persistence.schema-generation.database.action" value="drop-and-create"/>
+        </properties>
+
+    </persistence-unit>
+
+</persistence>
